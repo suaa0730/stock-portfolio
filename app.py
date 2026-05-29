@@ -622,6 +622,9 @@ def build_portfolio_health(
     totals: dict,
     metrics: dict,
 ) -> dict:
+    if holdings.empty:
+        return {"rating": "N/A", "score": 0, "strengths": [], "risks": []}
+
     score = metrics["diversification_score"]
     if score >= 80:
         rating = "Excellent"
@@ -1376,7 +1379,7 @@ def main() -> None:
         render_portfolio_table(positions)
 
     if holdings.empty:
-        st.info("Add at least one stock to see analytics, charts, and dividend data.")
+        st.info("Add your first position using the form above to see your dashboard, analytics, and dividend data.")
         return
 
     tab_dashboard, tab_analytics, tab_dividends, tab_holdings = st.tabs(
